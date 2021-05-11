@@ -448,12 +448,74 @@ POST https://portal.virtualsignature.com/api/resendtransactionemails
 > * status => failure
 > * reason => a reason why the query data could not be retrieved
 
-### 17. Purge files for a completed/cancelled transaction    *
-> Remove files from server for given transaction. Transaction must have been completed or cancelled. (All files are purged after 90 days by default)
+### 17. Purge files for a completed/cancelled transaction (/api/purgetransaction)    *
+> * Remove files from server for given transaction. Transaction must have been completed or cancelled. (All files are purged after 90 days by default)
+> * POST
+> ### Data Params
+> * Either a transaction id or transaction reference is required
+<pre>
+        /// The transaction ID
+        public int trans_id { get; set; }
 
-### 18. Reassign transaction signoff    *
-> When transaction is awaiting completion sign–off from sender assign another person sign–off rights.
-Transaction must have been set for sender completion rights and be completed by all parties.
+        /// The transaction reference
+        public string transaction_ref { get; set; }
+</pre>
+> ### Success Response:
+> * status => success
+> ### Error Response:
+> * status => failure
+> * reason => a reason why the transaction could not be purged
+> ### Sample
+<pre>
+POST https://portal.virtualsignature.com/api/purgetransaction
+{
+    "transaction_ref":ABCDEF123456
+}
+</pre>
+
+### 18. Reassign transaction signoff (/api/reassigntransactionsignoff)    *
+> * When transaction is awaiting completion sign–off from sender assign another person sign–off rights.
+> * Transaction must have been set for sender completion rights and be completed by all parties.
+> * POST
+> Data Params
+> * Either a transaction id or transaction reference is required
+<pre>
+    class reassigntransactionsignoffModel
+    {
+        /// The transaction ID
+        public int trans_id { get; set; }
+
+        /// The transaction reference
+        public string transaction_ref { get; set; }
+
+        /// First name of person sign– rights are to be assigned to.
+        [Required]
+        public string fname { get; set; }
+
+        /// Surname of person sign– rights are to be assigned to.
+        [Required]
+        public string sname { get; set; }
+
+        /// Email address of person sign– rights are to be assigned to.
+        [Required]
+        public string email { get; set; }
+    }
+</pre>
+> ### Success Response:
+> * status => success
+> ### Error Response:
+> * status => failure
+> * reason => a reason why the assignment could not be made.
+> ### Sample 
+<pre>
+POST https://portal.virtualsignature.com/api/reassigntransactionsignoff
+{
+    "transaction_ref":"ABCDEF123456",
+    "fname":"John",
+    "sname":"Smith",
+    "email":"john.smith@example.com"
+}
+</pre>
 
 ### 19. Get a list of templates    *
 > List of transactions stored in your template library that can be sent for eSignature
