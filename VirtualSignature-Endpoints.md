@@ -346,9 +346,9 @@ POST https://portal.virtualsignature.com/api/getpending
 > ### Success Response:
 > * status => success
 > * files => array of files
-> * file => base64 encoded pdf file
-> * name => file name
-> * ext => file extension
+>      file => base64 encoded pdf file
+>      name => file name
+>      ext => file extension
 > ### Error Response:
 > * status => failure
 > * reason => a reason why the transaction file could not be retrieved
