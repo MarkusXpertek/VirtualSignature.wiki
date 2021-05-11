@@ -338,20 +338,115 @@ POST https://portal.virtualsignature.com/api/getpending
 }
 </pre>
 
-### 12. Retrieve completed transaction files    *
+### 12. Retrieve completed transaction files (/api/gettransactionfile)    *
 > Get the completed PDFs for a given transaction (any attachments are also included)
+> * POST
+> ### Data Params
+> * Either a transaction id or transaction reference is required
+> ### Success Response:
+> * status => success
+> * files => array of files
+> * file => base64 encoded pdf file
+> * name => file name
+> * ext => file extension
+> ### Error Response:
+> * status => failure
+> * reason => a reason why the transaction file could not be retrieved
+> ### Sample
+<pre>
+POST https://portal.virtualsignature.com/api/gettransactionfile
+{
+    "transaction_ref":ABCDEF123456
+}
+</pre>
 
-### 13. Retrieve completed audit log    *
-> Get the completed audit log PDF
+### 13. Retrieve completed audit log (/api/getauditfile)    *
+> * Get the completed audit log PDF
+> * POST
+> ### Data Params
+> * Either a transaction id or transaction reference is required
+> ### Success Response:
+> * status => success
+> * file => base64 encoded pdf file
+> ### Error Response:
+> * status => failure
+> * reason => a reason why the audit file could not be retrieved
+> ### Sample
+<pre>
+POST https://portal.virtualsignature.com/api/gettransactionfile
+{
+    "transaction_ref":ABCDEF123456
+}
+</pre>
 
-### 14. Cancel a transaction    *
+### 14. Cancel a transaction (/api/canceltransaction)    *
 > Cancel a given transaction
+> POST
+> ### Data Params
+> * Either a transaction id or transaction reference is required
+<pre>
+    class CancelTransactionModel
+    {
+        /// The transaction ID
+        public int trans_id { get; set; }
 
-### 15. Resend Transaction Emails    *
-> Resend the transaction emails to parties for a given transaction, if party is not specified emails are resent to all parties
+        /// The transaction reference
+        public string transaction_ref { get; set; }
 
-### 16. Retrieve queries made on a transastion      *
-> Get query information for a given transaction
+        /// If set to false the cancellation emails will not be sent to parties
+        public bool notifications { get; set; }
+    }
+</pre>
+> ### Success Response:
+> * status => success
+> ### Error Response:
+> * status => failure
+> * reason => a reason why the transaction could not be cancelled
+> ### Sample
+<pre>
+POST https://portal.virtualsignature.com/api/canceltransaction
+{
+    "transaction_ref":ABCDEF123456
+}
+</pre>
+
+### 15. Resend Transaction Emails (/api/resendtransactionemails)    *
+> * Resend the transaction emails to parties for a given transaction, if party is not specified emails are resent to all parties
+> * POST
+> ### Success Response:
+> * status => success
+> ### Error Response:
+> * status => failure
+> * reason => a reason why the transaction emails could not be sent
+<pre>
+POST https://portal.virtualsignature.com/api/resendtransactionemails
+{
+    "transaction_ref":ABCDEF123456
+}
+</pre>
+
+### 16. Retrieve queries made on a transastion (/api/getqueries)      *
+> * Get query information for a given transaction
+> POST 
+> ### Data Params
+> * Either a transaction id or transaction reference is required
+<pre>
+        /// The transaction ID
+        public int trans_id { get; set; }
+
+        /// The transaction reference
+        public string transaction_ref { get; set; }
+</pre>
+> ### Success Response:
+> * status => success
+> * queries => array of queries made on transaction
+> * id => unique id of query
+> * email => email address of party making query
+> * time => time query was made
+> * message => query message
+> ### Error Response:
+> * status => failure
+> * reason => a reason why the query data could not be retrieved
 
 ### 17. Purge files for a completed/cancelled transaction    *
 > Remove files from server for given transaction. Transaction must have been completed or cancelled. (All files are purged after 90 days by default)
