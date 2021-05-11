@@ -517,22 +517,137 @@ POST https://portal.virtualsignature.com/api/reassigntransactionsignoff
 }
 </pre>
 
-### 19. Get a list of templates    *
-> List of transactions stored in your template library that can be sent for eSignature
 
-### 20. Send a template from your library    *
-> Select a template from your library using a library ID
+### 19. Get a list of templates (/api/gettemplates)   *
+> * List of transactions stored in your template library that can be sent for eSignature
+> * POST
+> ### Success Response:
+> * status => success
+> * templates => array of items stored in library
+>       template id =>
+>       title =>template title
+>       date_added =>date/time added to library
+>       template_id => unique template id
+>       documents => array of documents
+>           names =>name of document
+>           pages =>document page count
+> ### Error Response:
+> * status => failure
+> * reason => a reason why the template list could not be retrieved
+> ### Sample 
+> * POST https://portal.virtualsignature.com/api/gettemplates
 
-### 21. Remove a template from your library    *
-> Remove a template from your library that you on longer require.
+### 20. Send a template from your library (/api/signature)   *
+> * Select a template from your library using a library ID
+> * POST
+>Data Params
+<pre>
+   class Template
+    {
+        /// <summary>
+        /// A subject for this transaction
+        /// Default: N/A
+        /// </summary>
+        [Required]
+        public string subject { get; set; }
 
-### 22. Retrieve a list of sub users on your account    *
-> View a list of Sub Users on your account along with the status and last account usage.
+        /// <summary>
+        /// An optional message that will be sent to all recipients
+        /// </summary>
+        public string message { get; set; }
 
-### 23. Send an invite to a new sub user    *
-> Invite a new sub user onto your account (providing you have enough spaces in your licence)
+        /// <summary>
+        /// An array for each party to be included, this contains the name, email address, phone number and country code A tag can be assigned to each party and for each tag that appears on the document a signature will be positioned here.
+        /// </summary>
+        public List<string> parties { get; set; }
 
-### 24. Retrieve a list of availble HTML Forms    *
+        /// <summary>
+        /// An array for each document to be included
+        /// </summary>
+        public List<string> documents { get; set; }
+    }
+</pre>
+> ### Success Response:
+> * status => success
+> * transaction =>
+>      id => transaction id
+>      title => Transaction title
+>      time => Transaction send time
+>      parties =>
+>          array of parties included in transaction
+> ### Error Response:
+> * status => failure
+> * reason => a reason why the template could not be sent
+> ## Sample 
+<pre>
+POST https://portal.virtualsignature.com/api/signature
+{
+    "message":"Please Sign the document",
+    "documents":{"template_id":123456},
+    "parties":
+    {
+        {
+            "fname":"Michael",
+            "sname":"Johnson",
+            "email":"mike.johnson@sample.com",
+            "sms":"09876543210",
+            "cc":"44"
+        }
+    }
+}
+</pre>
+
+### 21. Remove a template from your library (/api/removetemplate)   *
+> * Remove a template from your library that you on longer require.
+> * POST
+> ### Data Params
+> /// ID of the template to be removed from your library (Required)
+> int  template_id 
+> #### Success Response:
+> * status => success
+> #### Error Response:
+> * status => failure
+> * reason => a reason why the template could not be removed
+> ### Sample 
+<pre>
+POST https://portal.virtualsignature.com/api/removetemplate
+{
+    "trans_id":123456
+}
+</pre>
+
+### 22. Retrieve a list of sub users on your account (/api/getsubusers)    *
+> * View a list of Sub Users on your account along with the status and last account usage.
+> * POST
+> ### Success Response:
+> * status => success
+> * users => array of account users
+> ### Error Response:
+> * status => failure
+> * reason => a reason why the sub user list could not be retrieved
+> ### Sample
+> POST https://portal.virtualsignature.com/api/getsubusers
+
+### 23. Send an invite to a new sub user (/api/invitesubuser)   *
+> * Invite a new sub user onto your account (providing you have enough spaces in your licence)
+> * POST
+> ### Data Params
+> /// The email address of the new sub user being invited
+> string new_invite 
+> ### Success Response:
+> * status => success
+> ### Error Response:
+> * status => failure
+> * reason => a reason why the invite could not be sent
+> ### Sample
+<pre>
+POST https://portal.virtualsignature.com/api/invitesubuser
+{ 
+    "new_invite":"new.user@sample.com" 
+}
+</pre>
+
+### 24. Retrieve a list of availble HTML Forms
 > Retrieve a list of HTML forms that can be sent to parties to complete.
 
 ### 25. Retrieve tag and field information for a form    *
