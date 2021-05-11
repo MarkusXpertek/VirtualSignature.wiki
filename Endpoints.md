@@ -12,8 +12,8 @@ URL endpoints listed below reference **https://portal.virtualsignature.com**
 > * status => success
 > *auth_link => A link for user to authorise
 > #### Error Response:
-> *status => failure
-> *reason => a reason why the user autherisation can not be made
+> * status => failure
+> * reason => a reason why the user autherisation can not be made
 
 ### 2. Create User login
 > Once a user has accepted your authorisation request you must now generate a session key for each time they wish to use your application. This session key will then be valid for 1 hour.
