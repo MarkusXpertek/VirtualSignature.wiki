@@ -544,26 +544,18 @@ POST https://portal.virtualsignature.com/api/reassigntransactionsignoff
 <pre>
    class Template
     {
-        /// <summary>
         /// A subject for this transaction
         /// Default: N/A
-        /// </summary>
         [Required]
         public string subject { get; set; }
 
-        /// <summary>
         /// An optional message that will be sent to all recipients
-        /// </summary>
         public string message { get; set; }
 
-        /// <summary>
         /// An array for each party to be included, this contains the name, email address, phone number and country code A tag can be assigned to each party and for each tag that appears on the document a signature will be positioned here.
-        /// </summary>
         public List<string> parties { get; set; }
 
-        /// <summary>
         /// An array for each document to be included
-        /// </summary>
         public List<string> documents { get; set; }
     }
 </pre>
